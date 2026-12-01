@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="assets/portfolio-banner.svg" width="100%" alt="ProjetoPP — Sistema de reserva de salas e laboratórios" />
+<img src="assets/project-showcase.svg" width="100%" alt="ProjetoPP — Sistema de reserva de salas e laboratórios" />
 
 <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-8175AB?style=for-the-badge" alt="Em desenvolvimento"/>
 <img src="https://img.shields.io/badge/Projeto-COTUCA-53658F?style=for-the-badge" alt="Projeto acadêmico COTUCA"/>
 
-[Visão geral](#visão-geral) · [Arquitetura](#arquitetura) · [Execução local](#execução-local) · [Estado atual](#estado-atual)
+[Sobre o projeto](#-sobre-o-projeto) · [Arquitetura](#arquitetura) · [Execução local](#execução-local) · [Estado atual](#estado-atual)
 
 </div>
 
-## Visão geral
+## ✦ Sobre o projeto
 
 Projeto acadêmico do COTUCA voltado à gestão e reserva de espaços. A versão atual conecta uma interface web a uma API e ao SQL Server, com cadastros e listagens de usuários, salas e laboratórios.
 
-## Tecnologias
+## ✦ Stack tecnológica
 
 <div align="center">
 <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,nodejs,express&perline=6" alt="Next.js, React, TypeScript, Tailwind CSS, Node.js, Express"/>
