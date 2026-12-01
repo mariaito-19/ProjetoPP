@@ -105,6 +105,10 @@ Abra a URL informada pelo Next.js. A interface usa a API em `http://localhost:80
 
 A verificação anterior cobriu a sintaxe JavaScript do backend. A integração com o banco e a aplicação completa não foram executadas nesta revisão. As dependências, arquivos gerados e o .env original foram excluídos do pacote publicado.
 
+## Créditos
+
+Maria Fernanda Ito, com colaboração de Thiago.
+
 ---
 
 <div align="center">
