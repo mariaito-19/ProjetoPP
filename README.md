@@ -1,52 +1,114 @@
-![ProjetoPP](assets/banner.svg)
+<div align="center">
 
-# ProjetoPP
+<img src="assets/portfolio-banner.svg" width="100%" alt="ProjetoPP — Sistema de reserva de salas e laboratórios" />
 
-<p>
-  <img src="https://img.shields.io/badge/Next.js-101827?style=for-the-badge&amp;labelColor=080c16&amp;color=173865" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-101827?style=for-the-badge&amp;labelColor=080c16&amp;color=173865" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-101827?style=for-the-badge&amp;labelColor=080c16&amp;color=173865" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Node.js-101827?style=for-the-badge&amp;labelColor=080c16&amp;color=173865" alt="Node.js" />
-  <img src="https://img.shields.io/badge/SQL%20Server-101827?style=for-the-badge&amp;labelColor=080c16&amp;color=173865" alt="SQL Server" />
-</p>
+<img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-8175AB?style=for-the-badge" alt="Em desenvolvimento"/>
+<img src="https://img.shields.io/badge/Projeto-COTUCA-53658F?style=for-the-badge" alt="Projeto acadêmico COTUCA"/>
 
-Projeto acadêmico do COTUCA que conecta uma interface web a uma API e ao SQL Server. A versão atual reúne cadastros e listagens de salas, laboratórios e usuários.
+[Visão geral](#visão-geral) · [Arquitetura](#arquitetura) · [Execução local](#execução-local) · [Estado atual](#estado-atual)
+
+</div>
+
+## Visão geral
+
+Projeto acadêmico do COTUCA voltado à gestão e reserva de espaços. A versão atual conecta uma interface web a uma API e ao SQL Server, com cadastros e listagens de usuários, salas e laboratórios.
 
 ## Tecnologias
 
-Next.js, React, TypeScript, Tailwind CSS, Node.js, Express, SQL Server e bcrypt. Há código inicial de autenticação com JWT.
+<div align="center">
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,nodejs,express&perline=6" alt="Next.js, React, TypeScript, Tailwind CSS, Node.js, Express"/>
+</div>
 
-## Organização
+| Camada | Tecnologias |
+| --- | --- |
+| Interface | Next.js, React, TypeScript, Tailwind CSS |
+| API | Node.js, Express |
+| Persistência | SQL Server, mssql |
+| Segurança | bcrypt e implementação inicial de JWT |
 
-- `frontend/app/`: páginas da aplicação.
-- `frontend/componente/`: componentes compartilhados.
-- `backend/src/routes/`: rotas HTTP.
-- `backend/src/controllers/`: tratamento das requisições.
-- `backend/src/models/`: consultas e gravações no banco.
-- `backend/src/config/`: conexão com SQL Server.
+## Arquitetura
+
+```mermaid
+flowchart LR
+    A["Interface web<br/>Next.js / React"] -->|HTTP| B["API Express<br/>Rotas e controllers"]
+    B --> C["Models"]
+    C --> D[("SQL Server")]
+```
+
+```text
+frontend/
+  app/          # Páginas
+  componente/   # Componentes compartilhados
+backend/
+  src/
+    routes/      # Rotas HTTP
+    controllers/ # Tratamento das requisições
+    models/      # Consultas e gravações
+    config/      # Conexão com SQL Server
+  server.js
+  .env.example
+```
 
 ## Execução local
 
-É necessário Node.js com npm e acesso a um SQL Server com o esquema e as tabelas esperados pelos modelos. O pacote enviado não inclui script de criação do banco.
+**Pré-requisitos:** Node.js, npm e SQL Server com as tabelas esperadas pelos modelos. Esta versão não inclui o script de criação do banco.
 
-1. Em `backend`, execute `npm ci`.
-2. Copie `.env.example` para `.env` e preencha suas configurações locais.
-3. Execute `node server.js` para iniciar a API na porta 8080.
-4. Em outro terminal, entre em `frontend`, execute `npm ci` e `npm run dev`.
-5. Abra a URL informada pelo Next.js. As páginas usam a API em `http://localhost:8080`.
+Clone o projeto:
 
-## Estado desta versão
+```bash
+git clone https://github.com/mariaito-19/ProjetoPP.git
+cd ProjetoPP
+```
 
-- O código contém cadastro e listagem de usuários, salas e laboratórios.
-- A tela de status ainda é provisória.
-- O login está incompleto: `authRoutes.js` está vazio, as rotas não registram autenticação e o método `Usuario.buscarPorLogin` chamado pelo controlador não existe nesta cópia.
-- O fluxo de reservas ainda não aparece no código recebido.
-- Não há testes automatizados configurados no backend.
+**Terminal 1 — Backend**
 
-Foi feita verificação de sintaxe dos arquivos JavaScript do backend. A integração com banco e a aplicação completa não foram executadas nesta preparação.
+```bash
+cd backend
+npm ci
+```
 
-As dependências, os arquivos gerados e o `.env` original foram excluídos do pacote para publicação. O código da aplicação foi preservado.
+Copie `.env.example` para `.env` e configure `PORTA`, `CONNECTION_STRING` e `JWT_SECRET` com valores locais. Não publique credenciais.
+
+```bash
+node server.js
+```
+
+**Terminal 2 — Frontend** (a partir da raiz do projeto)
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Abra a URL informada pelo Next.js. A interface usa a API em `http://localhost:8080`.
+
+## Estado atual
+
+| Funcionalidade | Situação |
+| --- | --- |
+| Cadastro e listagem de usuários | Presente no código |
+| Cadastro e listagem de salas | Presente no código |
+| Cadastro e listagem de laboratórios | Presente no código |
+| Tela de status | Provisória |
+| Autenticação | Incompleta |
+| Fluxo de reservas | Ainda não presente nesta versão |
+| Testes automatizados do backend | Não configurados |
+
+### Próximas etapas sugeridas
+
+- [ ] Disponibilizar script SQL de inicialização.
+- [ ] Completar autenticação: registrar rotas, implementar `Usuario.buscarPorLogin` e preencher `authRoutes.js`.
+- [ ] Implementar fluxo de reservas.
+- [ ] Adicionar testes automatizados.
+- [ ] Registrar imagens reais das telas após execução local.
+
+A verificação anterior cobriu a sintaxe JavaScript do backend. A integração com o banco e a aplicação completa não foram executadas nesta revisão. As dependências, arquivos gerados e o .env original foram excluídos do pacote publicado.
 
 ---
 
-<p align="center"><a href="https://github.com/mariaito-19">← Voltar ao perfil</a> · <b>Maria Fernanda Ito</b> · Aprendizado em prática</p>
+<div align="center">
+
+[← Voltar ao portfólio](https://github.com/mariaito-19) · [Currículos](https://github.com/mariaito-19/curriculo)
+
+</div>
